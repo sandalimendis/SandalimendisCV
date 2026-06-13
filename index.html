@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandali Mendis - Professional CV</title>
+    <style>
+        :root {
+            --primary-dark: #0f172a; 
+            --brand-blue: #1e3a8a;   
+            --accent-blue: #3b82f6;  
+            --text-main: #334155;    
+            --bg-light: #f8fafc;     
+            --border-line: #cbd5e1;  
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .cv-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 45px 50px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            border-top: 6px solid var(--brand-blue);
+        }
+
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 25px;
+        }
+
+        .header-text h1 {
+            font-size: 34px;
+            color: var(--primary-dark);
+            margin: 0 0 4px 0;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+        }
+
+        .header-text .title {
+            font-size: 16px;
+            color: var(--brand-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 15px 0;
+        }
+
+        .contact-info {
+            font-size: 13.5px;
+            color: #475569;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 20px;
+        }
+
+        .contact-info a {
+            color: #475569;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-blue);
+            text-decoration: underline;
+        }
+
+        .photo-frame {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            outline: 2px solid var(--brand-blue);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        section {
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            font-size: 16px;
+            color: var(--brand-blue);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        p.summary {
+            font-size: 14.5px;
+            text-align: justify;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .skills-category {
+            background: var(--bg-light);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .skills-category h3 {
+            font-size: 13.5px;
+            margin: 0 0 4px 0;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .skills-category p {
+            font-size: 13px;
+            margin: 0;
+            color: #64748b;
+        }
+
+        /* Languages Layout */
+        .languages-list {
+            display: flex;
+            gap: 15px;
+        }
+
+        .lang-badge {
+            background: var(--bg-light);
+            padding: 6px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .item {
+            margin-bottom: 15px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 15px;
+        }
+
+        .item-sub {
+            display: flex;
+            justify-content: space-between;
+            color: var(--accent-blue);
+            font-size: 13.5px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13.5px;
+        }
+
+        li {
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .edu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-light);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .edu-item .inst {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .cv-container { box-shadow: none; padding: 0; border-top: none; }
+        }
+
+        @media (max-width: 650px) {
+            .cv-header {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 20px;
+            }
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            .item-header, .item-sub, .edu-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cv-container">
+
+    <header class="cv-header">
+        <div class="header-text">
+            <h1>B. Sandali Uyanda Mendis</h1>
+            <div class="title">Aspiring Software Engineer & Creative Specialist</div>
+            <div class="contact-info">
+                <span>📍 Boralesgamuwa, Sri Lanka</span>
+                <span>📞 <a href="tel:0743479189">074 347 9189</a></span>
+                <span>✉️ <a href="mailto:sandalimendis2315@gmail.com">sandalimendis2315@gmail.com</a></span>
+                <span>💻 <a href="https://github.com/sandalimendis" target="_blank">github.com/sandalimendis</a></span>
+                <span>🔗 <a href="https://acesse.one/5ro8l7d" target="_blank">LinkedIn Profile</a></span>
+            </div>
+        </div>
+        
+        <div class="photo-frame">
+            <img src="https://i.postimg.cc/v8KBDFSP/profile-jpg.jpg" alt="Sandali Mendis Headshot">
+        </div>
+    </header>
+
+    <section>
+        <h2>Professional Summary</h2>
+        <p class="summary">
+            A versatile and tech-savvy professional transitioning from a strong 5-year background in customer success and administration into software engineering and digital creativity. Expertly bridges technical execution with user-centric thinking, leveraging deep experience in client relations to build intuitive web applications. Adept at managing technical requirements, designing social graphics, and generating AI-driven content. Highly collaborative and eager to bring proven problem-solving abilities, adaptability, and modern frontend development skills to a dynamic engineering team.
+        </p>
+    </section>
+
+    <section>
+        <h2>Skills & Competencies</h2>
+        <div class="skills-grid">
+            <div class="skills-category">
+                <h3>Software & Web Engineering</h3>
+                <p>HTML5, CSS3, JavaScript, Tailwind CSS, Git/GitHub, Programming Core</p>
+            </div>
+            <div class="skills-category">
+                <h3>Creative & Content Production</h3>
+                <p>Social Media Post Design, Video Editing, Video Ads, AI Copywriting</p>
+            </div>
+            <div class="skills-category">
+                <h3>Productivity & Office</h3>
+                <p>Microsoft Word, Excel, PowerPoint, Office Administration</p>
+            </div>
+            <div class="skills-category">
+                <h3>Core Strengths</h3>
+                <p>Technical Empathy, Requirements Gathering, Client Relations, Problem Solving</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Languages</h2>
+        <div class="languages-list">
+            <div class="lang-badge">🗣️ Sinhala (Native)</div>
+            <div class="lang-badge">🌐 English (Professional)</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Work Experience</h2>
+        <div class="item">
+            <div class="item-header">
+                <span>Junior Executive - Customer Service</span>
+                <span>5 Years</span>
+            </div>
+            <div class="item-sub">
+                <span>Domestic Express (PVT) Ltd</span>
+                <span>Sri Lanka</span>
+            </div>
+            <ul>
+                <li>Professionally handled high-volume customer inquiries, complaints, and escalations, consistently maximizing satisfaction and retention.</li>
+                <li>Translated recurring user pain points and structured client feedback into clear, actionable insights for internal operations and product teams.</li>
+                <li>Maintained precise organizational records, documentation, filing systems, and prepared operational reports.</li>
+                <li>Identified operational bottlenecks in daily workflows, suggesting communication enhancements that bridged the gap between client expectations and team delivery.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Education & Qualifications</h2>
+        <div class="item">
+            <div class="item-header" style="font-size: 14px; margin-bottom: 8px; color: var(--brand-blue);">Technical & Language Education</div>
+            <div class="edu-list">
+                <div class="edu-item">
+                    <span><strong>Diploma in Software Engineering</strong> (In Progress)</span>
+                    <span class="inst">TBS International Campus</span>
+                </div>
+                <div class="edu-item">
+                    <span><strong>Diploma in Information & Communications Technology</strong></span>
+                    <span class="inst">IMD Campus (6 Months)</span>
+                </div>
+                <div class="edu-item">
+                    <span><strong>Certificate in IT & English</strong></span>
+                    <span class="inst">ESOFT Metro Campus (3 Months)</span>
+                </div>
+                <div class="edu-item">
+                    <span><strong>Certificate in English</strong></span>
+                    <span class="inst">British Way English Academy (3 Months)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="item" style="margin-top: 15px;">
+            <div class="item-header" style="font-size: 14px; margin-bottom: 8px; color: var(--brand-blue);">Formal Education</div>
+            <div class="edu-list">
+                <div class="edu-item">
+                    <span><strong>G.C.E. Advanced Level (2021)</strong></span>
+                    <span class="inst">Accounting (S), Business Studies (S), Economics (F)</span>
+                </div>
+                <div class="edu-item">
+                    <span><strong>G.C.E. Ordinary Level (2019)</strong></span>
+                    <span class="inst">Buddhism (B), Business & Accounting Studies (C), Sinhala Language (C), Mathematics (C), History (C), Dancing (C), Health & Physical Edu (C), Science (S)</span>
+                </div>
+                <div class="edu-item">
+                    <span><strong>G.C.E. Ordinary Level (2020-2021)</strong></span>
+                    <span class="inst">English Language (C)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
